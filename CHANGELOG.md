@@ -6,6 +6,10 @@ All notable changes to Windbag are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
+First published release (GitHub releases on entro314-labs/windbag-releases).
+
 ### Added
 
 - **Bluesky hashtags are real tags.** Posts carry tag facets found by the same
