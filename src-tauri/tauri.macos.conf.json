@@ -1,5 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
+  "build": { "beforeBundleCommand": "sh src-tauri/scripts/sign-bundled-dylib.sh" },
   "bundle": {
     "targets": ["app", "dmg"],
     "icon": [
