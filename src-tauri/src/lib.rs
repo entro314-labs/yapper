@@ -130,7 +130,8 @@ pub fn run() {
             // macOS: clicking the Dock icon does not start a second process, so
             // the single-instance handler never fires and a window hidden by the
             // close button would be unreachable — quit-and-relaunch would be the
-            // only way back. This is the one event that offers it.
+            // only way back. This is the one event that offers it. (macOS-only variant.)
+            #[cfg(target_os = "macos")]
             tauri::RunEvent::Reopen { .. } => {
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.show();
