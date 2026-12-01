@@ -18,11 +18,11 @@ Windbag's identity, so a private repo would break Sign in with Bluesky, not
 the updater. The mirror keeps six platforms' worth of binaries and the rolling
 channel tags out of the repo people actually read.
 
-| Channel | Tag shape      | Manifest                                            |
-| ------- | -------------- | --------------------------------------------------- |
-| stable  | `vX.Y.Z`       | `releases/latest/download/latest.json`              |
-| beta    | `vX.Y.Z-beta.N`| `releases/download/latest-beta/latest.json`         |
-| alpha   | `vX.Y.Z-alpha.N` | `releases/download/latest-alpha/latest.json`      |
+| Channel | Tag shape        | Manifest                                     |
+| ------- | ---------------- | -------------------------------------------- |
+| stable  | `vX.Y.Z`         | `releases/latest/download/latest.json`       |
+| beta    | `vX.Y.Z-beta.N`  | `releases/download/latest-beta/latest.json`  |
+| alpha   | `vX.Y.Z-alpha.N` | `releases/download/latest-alpha/latest.json` |
 
 Those three shapes are the contract between the two repos.
 
@@ -68,7 +68,7 @@ breaks the pipeline in a way the error messages will not explain.
   older CLI, is refused by every installed copy.
 - **`RELEASES_TOKEN` / `HOMEBREW_TAP_TOKEN`** — currently both hold the same
   broad classic PAT, which is org-wide (`repo`, `admin:org`, `delete_repo`) and
-  lives in a *public* repo's Actions secrets. It works, and it is more access
+  lives in a _public_ repo's Actions secrets. It works, and it is more access
   than either job needs. When convenient, replace them with two fine-grained
   PATs carrying only `Contents: Read and write`, one on `windbag-releases` and
   one on `homebrew-tap`:

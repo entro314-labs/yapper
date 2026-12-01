@@ -13,11 +13,7 @@
   // workspace never installs. The root scripts also pass
   // `--disable-nested-config`, because oxlint otherwise picks up
   // site/.oxlintrc.json and lints site/ through it despite this ignore.
-  "ignorePatterns": [
-    "site/**",
-    "**/*.gen.ts",
-    "**/*.gen.tsx"
-  ],
+  "ignorePatterns": ["site/**", "**/*.gen.ts", "**/*.gen.tsx"],
 
   "env": { "browser": true, "es2022": true },
 

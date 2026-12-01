@@ -63,15 +63,7 @@
 
   // ─── Ignore patterns ─────────────────────────────────────────────────────
 
-  "ignorePatterns": [
-    ".next",
-    "node_modules",
-    "dist",
-    "build",
-    "public",
-    "pnpm-lock.yaml",
-    "package-lock.json",
-  ],
+  "ignorePatterns": [".next", "node_modules", "dist", "build", "public", "pnpm-lock.yaml", "package-lock.json"],
 
   // ─── Import sorting ───────────────────────────────────────────────────────
   // Algorithm mirrors eslint-plugin-perfectionist/sort-imports.

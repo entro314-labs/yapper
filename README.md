@@ -8,7 +8,7 @@ in a local SQLite store and every credential in your OS keychain.
 ## What it does
 
 - **One composer, eight destinations.** Per-destination character counters that
-  run the *same* validation the scheduler will — Bluesky's 300 graphemes, X's
+  run the _same_ validation the scheduler will — Bluesky's 300 graphemes, X's
   280 weighted the way X weighs them (every URL 23, CJK and emoji 2),
   LinkedIn's 3,000, Threads' 500 with emoji billed by byte, your Mastodon
   instance's own limit, Reddit's title, Instagram's insistence on an image.
@@ -50,26 +50,26 @@ So Windbag is explicit about it. A post whose time passed while the app was
 closed is, by default, marked **missed** rather than published hours late; a
 grace window (15 minutes by default) covers briefly closing the laptop. If late
 is better than never for your posts, switch **Settings → If a post was missed**
-to *Post it late*.
+to _Post it late_.
 
 ## Accounts
 
-| Platform | What you need | Effort | Notes |
-| --- | --- | --- | --- |
-| **Bluesky** | A handle | ~1 min | Sign in with Bluesky (OAuth), or an app password. |
-| **Mastodon** | Your instance host | ~1 min | Windbag registers itself with the server. |
-| **Reddit** | Your own "installed app" | ~5 min | Free for non-commercial use, no secret. |
-| **LinkedIn** | Your own developer app | ~10 min | "Share on LinkedIn" is self-serve, approved instantly. |
-| **X** | Your own developer app | ~10 min + cost | Pay-per-use. See below. |
-| **Threads** | Your own Meta app + the web deployment | ~20 min | HTTPS redirect required. |
-| **Instagram** | The same, + a professional account | ~20 min | Every post needs media. |
-| **Facebook Page** | The same, + a Page you administer | ~20 min | Posts as the Page. |
+| Platform          | What you need                          | Effort         | Notes                                                  |
+| ----------------- | -------------------------------------- | -------------- | ------------------------------------------------------ |
+| **Bluesky**       | A handle                               | ~1 min         | Sign in with Bluesky (OAuth), or an app password.      |
+| **Mastodon**      | Your instance host                     | ~1 min         | Windbag registers itself with the server.              |
+| **Reddit**        | Your own "installed app"               | ~5 min         | Free for non-commercial use, no secret.                |
+| **LinkedIn**      | Your own developer app                 | ~10 min        | "Share on LinkedIn" is self-serve, approved instantly. |
+| **X**             | Your own developer app                 | ~10 min + cost | Pay-per-use. See below.                                |
+| **Threads**       | Your own Meta app + the web deployment | ~20 min        | HTTPS redirect required.                               |
+| **Instagram**     | The same, + a professional account     | ~20 min        | Every post needs media.                                |
+| **Facebook Page** | The same, + a Page you administer      | ~20 min        | Posts as the Page.                                     |
 
 ### Why you register your own app
 
 Every platform here supports authentication, and Windbag implements all of it —
 OAuth 2.0 + PKCE for four of them, an app password for Bluesky. What Windbag
-cannot do is hand you an app *identity*, and the reason differs per platform:
+cannot do is hand you an app _identity_, and the reason differs per platform:
 
 - **X** bills per API call against credits on the app the token belongs to
   (tiered plans were retired in February 2026; there is no free tier). A client
@@ -114,14 +114,14 @@ declared type and size, and the app uploads straight to R2.
 
 It deploys to **windbag.social**, which makes the strings each Meta app needs:
 
-| Where it goes | Value |
-| --- | --- |
-| Valid OAuth Redirect URI | `https://windbag.social/oauth/meta` |
-| App domain | `windbag.social` |
-| Privacy Policy URL | `https://windbag.social/legal/privacy` |
-| Terms of Service URL | `https://windbag.social/legal/terms` |
+| Where it goes              | Value                                        |
+| -------------------------- | -------------------------------------------- |
+| Valid OAuth Redirect URI   | `https://windbag.social/oauth/meta`          |
+| App domain                 | `windbag.social`                             |
+| Privacy Policy URL         | `https://windbag.social/legal/privacy`       |
+| Terms of Service URL       | `https://windbag.social/legal/terms`         |
 | Data Deletion Instructions | `https://windbag.social/legal/data-deletion` |
-| Data Deletion Callback | `https://windbag.social/api/data-deletion` |
+| Data Deletion Callback     | `https://windbag.social/api/data-deletion`   |
 
 Deploy it, then paste the base URL into **Settings → Web deployment**. If you
 never connect a Meta account, none of this is ever contacted.
@@ -133,7 +133,7 @@ caption-only Instagram destination up front rather than at 3am.
 
 ### Meta ads
 
-With **Ads access** set to *yes* on your Meta app credentials, the connection
+With **Ads access** set to _yes_ on your Meta app credentials, the connection
 also requests `ads_read` and `ads_management`, and the agent door gains
 `meta_ads_tools` and `meta_ads_call` — a passthrough to Meta's hosted MCP server
 at `mcp.facebook.com/ads`. Windbag forwards rather than reimplementing, so the
@@ -187,11 +187,11 @@ Windbag ships no API key, no gateway and no model catalogue. It borrows an
 assistant you already have, and it is **off until you pick one** in
 Settings → Assistant:
 
-| Backend | What it needs | Notes |
-| --- | --- | --- |
-| **Apple Intelligence** | macOS on Apple silicon | On-device, offline, keyless, free. |
-| **Claude Code** | `claude` on your PATH | Run one-shot with no tools and no MCP servers, in an empty directory; no session saved. |
-| **Codex** | `codex` on your PATH | Run in a read-only sandbox without plugins, shell, file access or web search; no session saved. Your `config.toml` is read, so a custom provider works — and so its MCP servers are reachable while drafting. |
+| Backend                | What it needs          | Notes                                                                                                                                                                                                         |
+| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Apple Intelligence** | macOS on Apple silicon | On-device, offline, keyless, free.                                                                                                                                                                            |
+| **Claude Code**        | `claude` on your PATH  | Run one-shot with no tools and no MCP servers, in an empty directory; no session saved.                                                                                                                       |
+| **Codex**              | `codex` on your PATH   | Run in a read-only sandbox without plugins, shell, file access or web search; no session saved. Your `config.toml` is read, so a custom provider works — and so its MCP servers are reachable while drafting. |
 
 The assistant reads notes you select plus anything you paste, is told your
 destinations' real character limits, and hands back three drafts. **It has no
@@ -235,7 +235,7 @@ Two halves, deliberately kept apart:
   rather than drawn as zeroes.
 
   Two things gate the rest. **Threads and Instagram insights are opt-in** — set
-  *Insights access* to `yes` in **Settings → Platform apps** and reconnect the
+  _Insights access_ to `yes` in **Settings → Platform apps** and reconnect the
   account, because the extra scope widens the consent screen and a connection
   made without it does not gain it retroactively. **X reads cost money**: it
   bills per id in a lookup, so Refresh tells you how many posts it is about to
@@ -246,7 +246,7 @@ per destination, replaced on each refresh, and refreshes are manual — so a
 history would be a handful of points at whatever moments you happened to press
 the button, which invites being read as a trend when it is not one. Delivery is
 the half that dates every destination exactly, so that is the half drawn over
-time; engagement is drawn as a distribution and always labelled *as of*.
+time; engagement is drawn as a distribution and always labelled _as of_.
 
 ## Development
 
@@ -320,8 +320,8 @@ own IPC (`connect-src`). The one thing it loads from the web is images over
 HTTPS (`img-src https:`), which is how account avatars display; those are plain
 GETs of the avatar URL and carry no credentials.
 
-The one exception is Meta, and only when you post to Threads or Instagram *with
-an attachment*: that file is uploaded to your own web deployment's storage
+The one exception is Meta, and only when you post to Threads or Instagram _with
+an attachment_: that file is uploaded to your own web deployment's storage
 first, because Meta will not accept it any other way. While it is there it is
 publicly readable by anyone holding the URL — it has to be, since Meta fetches
 it anonymously — so the key is 32 random bytes and a bucket lifecycle rule
