@@ -543,7 +543,6 @@ fn run_apple(app: &AppHandle, prompt: &str) -> Result<String> {
         top_k: None,
         seed: None,
         tool_choice: None,
-        stop_after_tool_calls: None,
     };
 
     let result = app

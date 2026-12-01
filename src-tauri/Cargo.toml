@@ -5,7 +5,7 @@ description = "Windbag - compose, schedule and publish to Bluesky, Mastodon, Red
 authors = ["entro314-labs"]
 license = "MIT"
 edition = "2024"
-rust-version = "1.99.1"
+rust-version = "1.100.1"
 
 [lib]
 name = "windbag_lib"
@@ -37,33 +37,36 @@ tauri-plugin-deep-link = "2"
 # Signed, deferred auto-updates against the public windbag-releases mirror
 # (src/update.rs). Default features on purpose: they carry `rustls-tls`, which is
 # the same TLS choice this crate makes below, so no OpenSSL enters the graph. It
-# does link its own reqwest 0.13 beside ours — the two majors cannot unify, and
-# the alternative is pinning the whole app to the plugin's reqwest.
+# uses reqwest 0.13, the same major as ours, so the two share one copy.
 tauri-plugin-updater = "2"
 # Apple's on-device Foundation model: the free, offline, keyless assistant tier.
 # Deliberately NOT platform-gated — the plugin carries its own non-Apple-silicon
 # stub whose every command rejects with `UnsupportedPlatform`, so registering it
 # unconditionally keeps ONE builder and one capability file across platforms.
-tauri-plugin-apple-intelligence = "0.12.0"
+tauri-plugin-apple-intelligence = "0.14.0"
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 
 # The whole store: accounts, posts, targets, media, attempt log.
-rusqlite = { version = "0.40", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
 # OS credential store for tokens and the user's own platform app credentials.
 keyring = "4"
 
 # All platform HTTP happens in Rust: no CORS, and the webview CSP stays tight.
 # `blocking` because the scheduler is a plain worker thread and every adapter
 # call is a short request/response - an async runtime would buy nothing here.
-reqwest = { version = "0.12", default-features = false, features = [
-  "rustls-tls",
+reqwest = { version = "0.13", default-features = false, features = [
+  "rustls",
   "blocking",
   "json",
   "gzip",
   "multipart",
+  # Opt-in since 0.13: OAuth token exchange and the AT Protocol session posts use `.form()`,
+  # handle resolution and X's user lookup use `.query()`.
+  "form",
+  "query",
 ] }
 
 # Scheduling is civil-time arithmetic: a post set for 09:00 local must fire at
@@ -84,7 +87,7 @@ url = "2"
 unicode-segmentation = "1"
 # Opens the system browser for the OAuth handoff. Rust-side, so it works from
 # the scheduler thread as well as from a command.
-opener = "0.8"
+opener = "0.9"
 dirs = "7"
 log = "0.4"
 # The `log` backend: a bundled GUI app has no terminal, so stderr is thrown
