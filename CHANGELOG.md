@@ -6,6 +6,10 @@ All notable changes to Windbag are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **macOS 26 (Tahoe) or later is now required.** The on-device Apple Intelligence support links Apple's FoundationModels framework, which only exists on macOS 26, so on earlier versions the app could not start on Apple silicon Macs.
+
 ## [0.3.0] - 2026-12-01
 
 First published release (GitHub releases on entro314-labs/windbag-releases).

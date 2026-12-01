@@ -10,7 +10,7 @@
       "icons/icon.icns"
     ],
     "macOS": {
-      "minimumSystemVersion": "12.0",
+      "minimumSystemVersion": "26.0",
       "signingIdentity": null,
       "hardenedRuntime": true
     },
