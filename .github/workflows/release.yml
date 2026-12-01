@@ -135,6 +135,10 @@ jobs:
       # (Windbag_<version>_aarch64.dmg) and the .app name in the generated cask,
       # so it must match tauri.conf.json's productName exactly.
       product_name: 'Windbag'
+      # The app requires macOS 26 (its Apple Intelligence library links FoundationModels), so the
+      # Mac legs build and smoke-test on macOS 26 runners; macOS 15 cannot launch the build.
+      macos_arm_runner: 'macos-26'
+      macos_intel_runner: 'macos-26-intel'
       homebrew_tap: 'entro314-labs/homebrew-tap'
       cask_desc: 'Keyboard-first desktop composer and scheduler for social platforms'
       cask_homepage: 'https://windbag.social'
