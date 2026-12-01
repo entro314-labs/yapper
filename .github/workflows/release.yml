@@ -104,7 +104,7 @@ jobs:
     # signature check before publishing, and channel pointers that never move
     # to an older version. The attestation is why the two extra permissions
     # below exist — without them GitHub rejects the run before any job starts.
-    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@f92737ef5990171065aca347a2e223012d867046
+    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     permissions:
       contents: write
       pull-requests: write
@@ -140,3 +140,29 @@ jobs:
       cask_homepage: 'https://windbag.social'
       bundle_identifier: 'com.entro314.windbag'
     secrets: inherit
+
+  # The [entro314] pacman repository (repo.entro314.com): stable releases only (a prerelease
+  # skips it with a notice). ARCH_REPO_TOKEN and LINUX_GPG_* are organization secrets.
+  arch-repo:
+    needs: release
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
+    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
+    permissions:
+      contents: read
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      releases_repo: 'entro314-labs/windbag-releases'
+      pkgname: 'windbag'
+      pkgdesc: 'Keyboard-first desktop composer and scheduler for social platforms'
+      url: 'https://windbag.social'
+      license: 'MIT'
+      maintainer: 'Dominikos Pritis <hey@myroomie.gr>'
+      conflicts: 'windbag-bin'
+      repo_name: 'entro314'
+      pages_repo: 'entro314-labs/pacman-repo'
+    secrets:
+      ARCH_REPO_TOKEN: ${{ secrets.ARCH_REPO_TOKEN }}
+      RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+      LINUX_GPG_PRIVATE_KEY: ${{ secrets.LINUX_GPG_PRIVATE_KEY }}
+      LINUX_GPG_PASSPHRASE: ${{ secrets.LINUX_GPG_PASSPHRASE }}
+      LINUX_GPG_KEY_ID: ${{ secrets.LINUX_GPG_KEY_ID }}
