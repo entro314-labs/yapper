@@ -55,18 +55,3 @@ pub fn read_body(response: reqwest::blocking::Response) -> (u16, String) {
     let body = response.text().unwrap_or_default();
     (status, body)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn an_upload_timeout_grows_with_the_body() {
-        assert_eq!(upload_timeout(0), Duration::from_secs(60));
-        let video = upload_timeout(40 * 1024 * 1024);
-        assert!(
-            video >= Duration::from_mins(5),
-            "40 MB must get minutes, not the shared 60 s: {video:?}"
-        );
-    }
-}

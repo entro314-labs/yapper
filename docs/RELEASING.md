@@ -24,8 +24,7 @@ channel tags out of the repo people actually read.
 | beta    | `vX.Y.Z-beta.N`| `releases/download/latest-beta/latest.json`         |
 | alpha   | `vX.Y.Z-alpha.N` | `releases/download/latest-alpha/latest.json`      |
 
-Those three shapes are the contract between the two repos, and
-`src-tauri/src/update.rs` has tests that pin them.
+Those three shapes are the contract between the two repos.
 
 ## The ritual
 

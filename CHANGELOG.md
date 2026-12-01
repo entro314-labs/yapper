@@ -205,6 +205,10 @@ All notable changes to Windbag are documented here. The format follows
 - `FieldSpec` now declares its allowed values, which the renderer draws as a
   picker. It previously parsed them out of the help sentence.
 
+### Removed
+
+- Automated test suite (Rust unit tests), test tooling and the release gate's test step.
+
 ### Fixed
 
 - **Editing a partly sent post is not blocked by where it already went.** Text

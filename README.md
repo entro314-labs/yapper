@@ -253,7 +253,7 @@ time; engagement is drawn as a distribution and always labelled *as of*.
 ```sh
 pnpm install
 pnpm tauri:dev          # the app, with the Vite dev server
-pnpm check              # lint, format, types, build, clippy, rustfmt, rust tests
+pnpm check              # lint, format, types, build, clippy, rustfmt
 ```
 
 Requires Node 24+, Rust 1.98 and pnpm 12 — `mise install` picks all three up

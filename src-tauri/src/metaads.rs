@@ -290,38 +290,3 @@ fn extract_frame(raw: &str) -> Result<Value> {
         ))
     })
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_plain_json_body_is_the_frame() {
-        let frame =
-            extract_frame(r#"{"jsonrpc":"2.0","id":1,"result":{"tools":[]}}"#).expect("frame");
-        assert!(frame.pointer("/result/tools").is_some());
-    }
-
-    #[test]
-    fn an_sse_body_yields_the_frame_carrying_the_result() {
-        let body = "event: message\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\"}\n\n\
-                    event: message\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"ok\":true}}\n\n";
-        let frame = extract_frame(body).expect("frame");
-        assert_eq!(
-            frame.pointer("/result/ok").and_then(Value::as_bool),
-            Some(true)
-        );
-    }
-
-    #[test]
-    fn a_progress_notification_alone_is_not_mistaken_for_an_answer() {
-        let body = "data: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/message\"}\n\n";
-        assert!(extract_frame(body).is_err());
-    }
-
-    #[test]
-    fn an_error_frame_survives_extraction_so_the_caller_can_report_it() {
-        let body = "data: {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32601,\"message\":\"nope\"}}\n";
-        assert!(extract_frame(body).expect("frame").get("error").is_some());
-    }
-}

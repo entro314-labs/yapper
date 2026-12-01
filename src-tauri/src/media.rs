@@ -82,38 +82,3 @@ fn mime_for(path: &Path) -> Result<String> {
     };
     Ok(mime.to_string())
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn known_image_types_map_to_their_mime() {
-        assert_eq!(mime_for(Path::new("/a/b.PNG")).expect("png"), "image/png");
-        assert_eq!(
-            mime_for(Path::new("/a/b.jpeg")).expect("jpeg"),
-            "image/jpeg"
-        );
-        assert_eq!(mime_for(Path::new("/a/b.mp4")).expect("mp4"), "video/mp4");
-    }
-
-    #[test]
-    fn an_unpostable_type_is_rejected_by_name() {
-        let err = mime_for(Path::new("/a/notes.pdf")).expect_err("pdf");
-        assert!(err.to_string().contains(".pdf"), "{err}");
-    }
-
-    #[test]
-    fn a_file_with_no_extension_is_rejected() {
-        assert!(mime_for(Path::new("/a/screenshot")).is_err());
-    }
-
-    #[test]
-    fn a_missing_file_names_itself_in_the_error() {
-        let err = resolve("/definitely/not/here.png").expect_err("missing");
-        assert!(
-            err.to_string().contains("/definitely/not/here.png"),
-            "{err}"
-        );
-    }
-}

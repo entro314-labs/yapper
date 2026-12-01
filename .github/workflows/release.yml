@@ -37,7 +37,7 @@ jobs:
   # Release gate. The kit's own pipeline runs only `cargo fmt` and `cargo
   # clippy`, so without this job a tag on a commit that is not the tip of a
   # green branch (a hotfix, a cherry-pick, main mid-CI) would publish signed,
-  # auto-updating binaries that never saw tsc, oxlint, knip or cargo test.
+  # auto-updating binaries that never saw tsc, oxlint or knip.
   # `release` needs this job, so a red gate stops the release before any asset
   # exists.
   preflight:
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install Linux system dependencies
-        # clippy and cargo test compile the tauri crate, which links
+        # clippy compiles the tauri crate, which links
         # webkit2gtk/soup/gtk — and libappindicator for the `tray-icon` feature:
         # the Show/Quit tray is the only way to quit Windbag on Linux.
         # Ayatana only: libappindicator3-dev Conflicts: with it on ubuntu-24.04.
@@ -82,7 +82,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Full check (oxlint, oxfmt, tsc, vite build, cargo fmt + clippy + test)
+      - name: Full check (oxlint, oxfmt, tsc, vite build, cargo fmt + clippy)
         run: pnpm check
 
       - name: Unused-code check

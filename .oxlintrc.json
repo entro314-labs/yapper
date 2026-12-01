@@ -6,7 +6,7 @@
   // typeAware: true makes every run type-aware (no need to pass --type-aware).
   "options": { "typeAware": true },
 
-  "plugins": ["oxc", "typescript", "unicorn", "react", "jsx-a11y", "vitest", "import", "promise"],
+  "plugins": ["oxc", "typescript", "unicorn", "react", "jsx-a11y", "import", "promise"],
 
   // `site/` is a separate Next.js project with its own dependencies and its own
   // lint config; linting it from here type-checks against packages this
@@ -406,16 +406,6 @@
     // `Promise.all(x)` with a non-iterable, `Promise.race()` with no args, etc.
     "promise/valid-params": "error",
 
-    // ─── Vitest ───────────────────────────────────────────────────────────────
-
-    "vitest/consistent-vitest-vi": "error",
-    "vitest/hoisted-apis-on-top": "error",
-    "vitest/no-import-node-test": "error",
-    "vitest/no-importing-vitest-globals": "error",
-    "vitest/prefer-called-once": "error",
-    "vitest/prefer-describe-function-title": "error",
-    "vitest/prefer-expect-type-of": "error",
-
     // ─── Unicorn ──────────────────────────────────────────────────────────────
 
     "unicorn/catch-error-name": ["error", { "name": "err" }],
@@ -541,9 +531,7 @@
         "**/next.config.{js,ts,mjs}",
         "**/tailwind.config.{js,ts}",
         "**/postcss.config.{js,ts}",
-        "**/drizzle.config.{js,ts}",
-        "**/playwright.config.{js,ts}",
-        "**/vitest.config.{js,ts}"
+        "**/drizzle.config.{js,ts}"
       ],
       "rules": {
         "no-console": "off",
@@ -552,26 +540,6 @@
         "typescript/no-floating-promises": "off",
         "typescript/no-unsafe-assignment": "off",
         "typescript/no-unsafe-member-access": "off"
-      }
-    },
-    {
-      // Test files
-      "files": ["**/*.{test,spec}.{js,jsx,ts,tsx}", "**/__tests__/**", "**/__mocks__/**", "**/test/**", "**/tests/**"],
-      "rules": {
-        "typescript/no-explicit-any": "off",
-        "no-unused-vars": "off",
-        "promise/always-return": "off",
-        // Type-aware rules commonly violated in test utilities/mocks
-        "typescript/no-unsafe-assignment": "off",
-        "typescript/no-unsafe-member-access": "off",
-        "typescript/no-unsafe-argument": "off",
-        "typescript/no-unsafe-call": "off",
-        // Mock factories legitimately return `Promise.resolve(...)` without async
-        // (and forcing `async () => x` then trips the stricter require-await error).
-        "typescript/promise-function-async": "off",
-        // Tests assert against plain string row fields using enum values as the
-        // expected literals (e.g. row.feature === AIFeature.X) - benign here.
-        "typescript/no-unsafe-enum-comparison": "off"
       }
     },
     {
