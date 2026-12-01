@@ -51,11 +51,11 @@ pub fn apply_material(window: &WebviewWindow, requested: &str) -> String {
         }
         // Mica has no strength control; both levels map to the one effect and the
         // renderer's own alpha is what differs.
-        return if apply_mica(window, None).is_ok() {
+        if apply_mica(window, None).is_ok() {
             requested.to_string()
         } else {
             "off".to_string()
-        };
+        }
     }
 
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
