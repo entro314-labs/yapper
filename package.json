@@ -1,6 +1,6 @@
 {
   "name": "windbag",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "A keyboard-first desktop composer and scheduler for the social platforms with an open posting API — Bluesky, Mastodon, Reddit, X, LinkedIn, Threads, Instagram and Facebook Pages.",
   "license": "MIT",

@@ -6,6 +6,8 @@ All notable changes to Windbag are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-01
+
 ### Changed
 
 - **macOS 26 (Tahoe) or later is now required.** The on-device Apple Intelligence support links Apple's FoundationModels framework, which only exists on macOS 26, so on earlier versions the app could not start on Apple silicon Macs.
@@ -503,3 +505,9 @@ First working version.
   every post and upload costs credit on your own developer app.
 - LinkedIn's API version is pinned to `202606` and is overridable per install,
   because LinkedIn sunsets versions on a rolling schedule.
+
+[Unreleased]: https://github.com/entro314-labs/yapper/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/entro314-labs/yapper/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/entro314-labs/yapper/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/entro314-labs/yapper/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/entro314-labs/yapper/releases/tag/v0.1.0

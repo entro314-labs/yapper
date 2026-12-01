@@ -1,6 +1,6 @@
 [package]
 name = "windbag"
-version = "0.3.0"
+version = "0.3.1"
 description = "Windbag - compose, schedule and publish to Bluesky, Mastodon, Reddit, X, LinkedIn, Threads, Instagram and Facebook Pages"
 authors = ["entro314-labs"]
 license = "MIT"
