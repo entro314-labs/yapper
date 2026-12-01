@@ -65,8 +65,7 @@ fn mime_for(path: &Path) -> Result<String> {
     let extension = path
         .extension()
         .and_then(|value| value.to_str())
-        .map(str::to_ascii_lowercase)
-        .unwrap_or_default();
+        .map_or_default(str::to_ascii_lowercase);
 
     let mime = match extension.as_str() {
         "png" => "image/png",

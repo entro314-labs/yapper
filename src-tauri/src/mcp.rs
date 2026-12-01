@@ -310,8 +310,7 @@ impl Session {
         let account_ids: Vec<i64> = args
             .get("accountIds")
             .and_then(Value::as_array)
-            .map(|ids| ids.iter().filter_map(Value::as_i64).collect())
-            .unwrap_or_default();
+            .map_or_default(|ids| ids.iter().filter_map(Value::as_i64).collect());
         if account_ids.is_empty() {
             return Err(crate::error::AppError::InvalidInput(
                 "`accountIds` must name at least one account — call list_accounts first.".into(),

@@ -73,8 +73,8 @@ impl Key {
         let point = self.0.verifying_key().to_sec1_point(false);
         // Uncompressed SEC1 is `0x04 || x(32) || y(32)`; the `JWK` wants the two
         // coordinates separately.
-        let x = point.x().map(|x| B64.encode(x)).unwrap_or_default();
-        let y = point.y().map(|y| B64.encode(y)).unwrap_or_default();
+        let x = point.x().map_or_default(|x| B64.encode(x));
+        let y = point.y().map_or_default(|y| B64.encode(y));
         serde_json::json!({ "kty": "EC", "crv": "P-256", "x": x, "y": y })
     }
 
