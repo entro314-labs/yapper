@@ -104,7 +104,7 @@ jobs:
     # signature check before publishing, and channel pointers that never move
     # to an older version. The attestation is why the two extra permissions
     # below exist — without them GitHub rejects the run before any job starts.
-    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@335db2d9a9fadab6ee8b552cc5006321d855b5de
+    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@5c6a23ee1868283a6f208fefe979649495160f44
     permissions:
       contents: write
       pull-requests: write
